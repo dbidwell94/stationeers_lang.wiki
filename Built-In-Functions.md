@@ -1,8 +1,5 @@
-# Built-in Functions
-
 <!--toc:start-->
 
-- [Built-in Functions](#built-in-functions)
   - [System Functions](#system-functions)
     - [`yield()`](#yield)
     - [`sleep(ticks)`](#sleepticks)
