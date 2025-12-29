@@ -1,8 +1,5 @@
-# Language Reference
-
 <!--toc:start-->
 
-- [Language Reference](#language-reference)
   - [Literals](#literals)
     - [Numbers](#numbers)
     - [Temperature Literals](#temperature-literals)
