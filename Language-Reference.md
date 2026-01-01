@@ -5,6 +5,7 @@
     - [Temperature Literals](#temperature-literals)
     - [Booleans](#booleans)
     - [Strings](#strings)
+    - [Tuples](#tuples)
   - [Variables](#variables)
     - [`let` - Mutable Variables](#let-mutable-variables)
     - [`const` - Constants](#const-constants)
@@ -83,6 +84,31 @@ name hashes.
 ```rust
 const AC_HASH = hash("StructureAirConditioner");
 const AC_NAME_HASH = hash("Greenhouse Air Conditioner");
+```
+
+### Tuples
+
+Tuples are ordered groups of data being declared, assigned, or returned.
+
+```rust
+let (item1, item2) = (1, 2);
+(item1, item2) = (3, 4);
+
+fn returnATuple() {
+  return (1, 2);
+}
+
+let (returned1, returned2) = returnATuple();
+(returned1, returned2) = returnATuple();
+```
+
+You MUST handle every item in a tuple or the compiler will throw an error.
+If you do not wish to use a specific item in a tuple, you may use an
+underscore to ignore it.
+
+```rust
+// `2` is ignored.
+let (item1, _) = (1, 2);
 ```
 
 ## Variables
