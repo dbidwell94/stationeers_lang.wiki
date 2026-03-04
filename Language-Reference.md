@@ -243,6 +243,7 @@ printer[0] = (sheets << 16) | (desiredQuantity << 8) | 2; // store the instructi
 | `&`      | Perform a logical `and` on a value   | `a & x`   |
 | `\|`     | Perform a logical `or` on a value    | `a \| b`  |
 | `^`      | Bitwise XOR between 2 values         | `a ^ b`   |
+| `~`      | Bitwise NOT to flip every bit        | `~a`      |
 
 Note: `>>` is mapped to `sra` and `>>>` is mapped to `srl`. These differ in function based on how bits are populated when shifting right.
 For example:
@@ -284,19 +285,23 @@ let result = condition ? valueIfTrue : valueIfFalse;
 Operators are evaluated in the following order, from highest to lowest
 precedence:
 
-| Precedence | Operator(s)       | Description                      |
-| ---------- | ----------------- | -------------------------------- |
-| 1          | `()` `.`          | Grouping, Property access        |
-| 2          | `!` `-`           | Logical NOT, Negation            |
-| 3          | `**`              | Exponentiation                   |
-| 4          | `*` `/` `%`       | Multiplication, Division, Modulo |
-| 5          | `+` `-`           | Addition, Subtraction            |
-| 6          | `<` `<=` `>` `>=` | Comparison                       |
-| 7          | `==` `!=`         | Equality                         |
-| 8          | `&&`              | Logical AND                      |
-| 9          | `\|\|`            | Logical OR                       |
-| 10         | `?:`              | Ternary conditional              |
-| 11         | `=`               | Assignment                       |
+| Precedence | Operator(s)       | Description                             |
+| ---------- | ----------------- | --------------------------------------- |
+| 1          | `()` `.` `[]`     | Grouping, Property access, Stack Access |
+| 2          | `!` `-` `~`       | Logical NOT, Negation, Bitwise NOT      |
+| 3          | `**`              | Exponentiation                          |
+| 4          | `*` `/` `%`       | Multiplication, Division, Modulo        |
+| 5          | `+` `-`           | Addition, Subtraction                   |
+| 6          | `<<` `>>` `>>>`   | Bitwise Shifts                          |  
+| 7          | `&`               | Bitwise AND                             |
+| 8          | `^`               | Bitwise XOR                             |
+| 9          | `\|`              | Bitwise OR                              |
+| 10         | `<` `<=` `>` `>=` | Comparison                              |
+| 11         | `==` `!=`         | Equality                                |
+| 12         | `&&`              | Logical AND                             |
+| 13         | `\|\|`            | Logical OR                              |
+| 14         | `?:`              | Ternary conditional                     |
+| 15         | `=`               | Assignment                              |
 
 Use parentheses to override precedence:
 
