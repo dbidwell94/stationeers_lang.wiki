@@ -14,6 +14,7 @@
     - [Device Property Assignment](#device-property-assignment)
   - [Operators](#operators)
     - [Arithmetic Operators](#arithmetic-operators)
+    - [Binary Operators](#binary-operators)
     - [Comparison Operators](#comparison-operators)
     - [Logical Operators](#logical-operators)
     - [Ternary Operator](#ternary-operator)
@@ -181,6 +182,25 @@ valve.Setting = 100;
 | `%`      | Modulo         | `a % b`  |
 | `**`     | Exponentiation | `a ** b` |
 | `-`      | Negation       | `-a`     |
+
+### Binary Operators
+
+| Operator | Description                          | Example   |
+| -------- | ------------------------------------ | --------- |
+| `>>`     | Shift Right by x amount (arithmetic) | `a >> x`  |
+| `>>>`    | Shift Right by x amount (logical)    | `a >>> x` | 
+| `<<`     | Shift Left by x amount               | `a << x`  |
+| `&`      | Perform a logical `and` on a value   | `a & x`   |
+| `|`      | Perform a logical `or` on a value    | `a | b`   |
+| `^`      | Bitwise XOR between 2 values         | `a ^ b`   |
+
+Note: `>>` is mapped to `sra` and `>>>` is mapped to `srl`. These differ in function based on how bits are populated when shifting right.
+For example:
+
+- When using `>>`, the _sign_ of the number is preserved. If you are shifting a negative number, the result will still be negative, etc.
+  - `0b11111110 >> 1` results in `0b11111111` (`0b11111110` is -2, shifting right 1 (arithmetic) results in -1)
+- When using `>>>`, all empty spaces to the left are set as `0`, regardless of the sign of a number.
+  - `0b11111110 >>> 1` results in `0b01111111` (`0b11111110` is -2, shifting right 1 (logical) results in  127)
 
 ### Comparison Operators
 
