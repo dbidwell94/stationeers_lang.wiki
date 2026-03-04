@@ -49,6 +49,22 @@ const million = 1_000_000;          // Integer with separators
 const decimalSeparators = 5_000.50; // Decimal with separators
 ```
 
+Numbers can also be binary literals, like such:
+
+```rust
+const binary = 0b0001; // 1
+const hex = 0xffff; // 65,535
+const octal = 0o77; // 63
+```
+
+Separators can be used for binary literals as well.
+
+```rust
+const binary = 0b0000_0001;
+const hex = 0xffff_ffff;
+const octal = 0o7_777;
+``` 
+
 ### Temperature Literals
 
 Append a unit suffix to specify temperature. Values are automatically converted
