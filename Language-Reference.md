@@ -15,7 +15,7 @@
     - [Device Stack Access](#device-stack-access)
   - [Operators](#operators)
     - [Arithmetic Operators](#arithmetic-operators)
-    - [Binary Operators](#binary-operators)
+    - [Bitwise Operators](#bitwise-operators)
     - [Comparison Operators](#comparison-operators)
     - [Logical Operators](#logical-operators)
     - [Ternary Operator](#ternary-operator)
@@ -217,7 +217,7 @@ printer[0] = (sheets << 16) | (desiredQuantity << 8) | 2; // store the instructi
 | `**`     | Exponentiation | `a ** b` |
 | `-`      | Negation       | `-a`     |
 
-### Binary Operators
+### Bitwise Operators
 
 | Operator | Description                          | Example   |
 | -------- | ------------------------------------ | --------- |
