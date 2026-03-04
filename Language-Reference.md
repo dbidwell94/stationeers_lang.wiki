@@ -225,7 +225,7 @@ printer[0] = (sheets << 16) | (desiredQuantity << 8) | 2; // store the instructi
 | `>>>`    | Shift Right by x amount (logical)    | `a >>> x` | 
 | `<<`     | Shift Left by x amount               | `a << x`  |
 | `&`      | Perform a logical `and` on a value   | `a & x`   |
-| `|`      | Perform a logical `or` on a value    | `a | b`   |
+| `\|`     | Perform a logical `or` on a value    | `a \| b`  |
 | `^`      | Bitwise XOR between 2 values         | `a ^ b`   |
 
 Note: `>>` is mapped to `sra` and `>>>` is mapped to `srl`. These differ in function based on how bits are populated when shifting right.
