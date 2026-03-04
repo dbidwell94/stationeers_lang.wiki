@@ -12,6 +12,7 @@
   - [Device Declarations](#device-declarations)
     - [Device Property Access](#device-property-access)
     - [Device Property Assignment](#device-property-assignment)
+    - [Device Stack Access](#device-stack-access)
   - [Operators](#operators)
     - [Arithmetic Operators](#arithmetic-operators)
     - [Binary Operators](#binary-operators)
@@ -167,6 +168,39 @@ Write to device properties using dot notation:
 ```rust
 valve.On = true;
 valve.Setting = 100;
+```
+
+### Device Stack Access
+
+> [!IMPORTANT]
+> Stack access is currently only allowed on remote devices, not the `db` device. (You cannot currently manipulate the housing stack.
+> Attempts to do so will most likely result in breaking the Slang stack resulting in undefined behavior)
+
+Stack access is done via square bracket notation. Ex:
+
+```rust
+device remote = "d1";
+
+let item10 = remote[9]; // stack is 0 based, so index 9 is item 10. This extracts the value at stack index `9` from the device located on pin `d1`
+```
+
+Assigning to the stack works in a similar fashion.
+
+```rust
+device remote = "d1";
+
+remote[9] = 255; // this sets the value `255` on the device at the `d1` pin on stack index `9`
+```
+
+This can be combined with bitwise operations to create packed commands for many devices.
+
+```rust
+device printer = "d0";
+let desiredQuantity = 15;
+
+let sheets = hash("ItemIronSheets");
+
+printer[0] = (sheets << 16) | (desiredQuantity << 8) | 2; // store the instruction to print 15 iron sheets
 ```
 
 ## Operators
