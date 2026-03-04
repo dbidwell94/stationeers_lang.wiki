@@ -153,6 +153,14 @@ const DOOR_HASH = hash("StructureCompositeDoor");
 
 Constants support the `hash()` function for compile-time hash computation.
 
+> [!IMPORTANT]
+> Because `const` is a compile-time only feature, you cannot use an expression as a constant.
+> ```rust
+> const item = 1 + 3 / 5; // this is invalid
+> const item2 = 15; // this is valid
+> ```
+> This is a feature which is planned for the future.
+
 ## Device Declarations
 
 The `device` keyword binds a device port or reference ID to a named variable:
