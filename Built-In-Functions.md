@@ -42,7 +42,7 @@ yield();
 
 ---
 
-### `sleep(ticks)`
+### `sleep(seconds)`
 
 Pauses execution for the specified number of seconds.
 
