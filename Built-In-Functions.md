@@ -44,13 +44,13 @@ yield();
 
 ### `sleep(ticks)`
 
-Pauses execution for the specified number of ticks.
+Pauses execution for the specified number of seconds.
 
 ```rust
-sleep(10);  // Sleep for 10 ticks
+sleep(10);  // Sleep for 10 seconds
 ```
 
-**IC10:** `sleep ticks`
+**IC10:** `sleep seconds`
 
 ---
 
