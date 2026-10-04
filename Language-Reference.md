@@ -6,6 +6,7 @@
     - [Booleans](#booleans)
     - [Strings](#strings)
     - [Tuples](#tuples)
+    - [Arrays](#arrays)
   - [Variables](#variables)
     - [`let` - Mutable Variables](#let-mutable-variables)
     - [`const` - Constants](#const-constants)
@@ -127,6 +128,41 @@ underscore to ignore it.
 ```rust
 // `2` is ignored.
 let (item1, _) = (1, 2);
+```
+
+### Arrays
+
+Arrays are now supported in Slang, and are stored on the `db` housing. As such,
+arrays are not supported on devices that don't allow stack access (such as
+AC's, Filtration Units, Combustion Centrifuge, etc.). As the IC10 housing has a
+stack size of 512, I have reserved 256 for Slang, and 256 for user arrays.
+Arrays should be considered "advanced" as you must do the bounds checking yourself.
+There is no `array.length` or any other helpers for arrays. The only thing the compiler
+knows is where on the stack the array starts, and how big the array is. As such, array
+sizes MUST _always_ be known at compile time. You can _not_ create a dynamic array.
+
+There are 3 ways to create an array in Slang.
+
+1: Pre-populate with already known values / computed values.
+```rust
+let array = [1, 2, 3, 4, 5]; // this is an array of length 5, all populated with values.
+```
+2: Declare an array of size X with no values (dangerous if the IC housing had a stack before, as the values will NOT be overridden)
+```rust
+let array = [|10|]; // this is an array of length 10, with NO values pushed to the stack.
+```
+3: Declare an array of size X and populate with a default value
+```rust
+let array = [|10| 0]; // this is an array of length 10, with all 10 values set to `0`
+```
+
+You can access items in any array the same as if you were accessing the stack on an external device.
+```rust
+let arr = [1, 2, 3, 4, 5];
+let arr2 = [|10| 123];
+
+let arrItem = arr[1]; // array indexes all start at 0, so 1 is item 2
+let arr2Item = arr2[0]; // slang automatically calculates the offset so you can continue 0 based indexing on different arrays
 ```
 
 ## Variables
