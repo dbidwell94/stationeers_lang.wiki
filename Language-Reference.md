@@ -1,39 +1,39 @@
 <!--toc:start-->
 
-  - [Literals](#literals)
-    - [Numbers](#numbers)
-    - [Temperature Literals](#temperature-literals)
-    - [Booleans](#booleans)
-    - [Strings](#strings)
-    - [Tuples](#tuples)
-    - [Arrays](#arrays)
-  - [Variables](#variables)
-    - [`let` - Mutable Variables](#let-mutable-variables)
-    - [`const` - Constants](#const-constants)
-  - [Device Declarations](#device-declarations)
-    - [Device Property Access](#device-property-access)
-    - [Device Property Assignment](#device-property-assignment)
-    - [Device Stack Access](#device-stack-access)
-  - [Operators](#operators)
-    - [Arithmetic Operators](#arithmetic-operators)
-    - [Bitwise Operators](#bitwise-operators)
-    - [Compound Assignment Operators](#compound-assignment-operators)
-    - [Comparison Operators](#comparison-operators)
-    - [Logical Operators](#logical-operators)
-    - [Ternary Operator](#ternary-operator)
-    - [Operator Precedence](#operator-precedence)
-  - [Control Flow](#control-flow)
-    - [`if` / `else`](#if-and-else)
-    - [`loop`](#loop)
-    - [`while`](#while)
-    - [`break`](#break)
-    - [`continue`](#continue)
-  - [Functions](#functions)
-    - [Declaration](#declaration)
-    - [Invocation](#invocation)
-    - [Return Values](#return-values)
-  - [Parentheses for Grouping](#parentheses-for-grouping)
-  <!--toc:end-->
+- [Literals](#literals)
+  - [Numbers](#numbers)
+  - [Temperature Literals](#temperature-literals)
+  - [Booleans](#booleans)
+  - [Strings](#strings)
+  - [Tuples](#tuples)
+  - [Arrays](#arrays)
+- [Variables](#variables)
+  - [`let` - Mutable Variables](#let-mutable-variables)
+  - [`const` - Constants](#const-constants)
+- [Device Declarations](#device-declarations)
+  - [Device Property Access](#device-property-access)
+  - [Device Property Assignment](#device-property-assignment)
+  - [Device Stack Access](#device-stack-access)
+- [Operators](#operators)
+  - [Arithmetic Operators](#arithmetic-operators)
+  - [Bitwise Operators](#bitwise-operators)
+  - [Compound Assignment Operators](#compound-assignment-operators)
+  - [Comparison Operators](#comparison-operators)
+  - [Logical Operators](#logical-operators)
+  - [Ternary Operator](#ternary-operator)
+  - [Operator Precedence](#operator-precedence)
+- [Control Flow](#control-flow)
+  - [`if` / `else`](#if-and-else)
+  - [`loop`](#loop)
+  - [`while`](#while)
+  - [`break`](#break)
+  - [`continue`](#continue)
+- [Functions](#functions)
+  - [Declaration](#declaration)
+  - [Invocation](#invocation)
+  - [Return Values](#return-values)
+- [Parentheses for Grouping](#parentheses-for-grouping)
+<!--toc:end-->
 
 Complete syntax reference for the Slang programming language.
 
@@ -65,7 +65,7 @@ Separators can be used for binary literals as well.
 const binary = 0b0000_0001;
 const hex = 0xffff_ffff;
 const octal = 0o7_777;
-``` 
+```
 
 ### Temperature Literals
 
@@ -150,19 +150,25 @@ arrays are not supported.
 There are 3 ways to create an array in Slang.
 
 1: Pre-populate with already known values / computed values.
+
 ```rust
 let array = [1, 2, 3, 4, 5]; // this is an array of length 5, all populated with values.
 ```
+
 2: Declare an array of size X with no values (dangerous if the IC housing had a stack before, as the values will NOT be overridden)
+
 ```rust
 let array = [|10|]; // this is an array of length 10, with NO values pushed to the stack.
 ```
+
 3: Declare an array of size X and populate with a default value
+
 ```rust
 let array = [|10| 0]; // this is an array of length 10, with all 10 values set to `0`
 ```
 
 You can access items in any array the same as if you were accessing the stack on an external device.
+
 ```rust
 let arr = [1, 2, 3, 4, 5];
 let arr2 = [|10| 123];
@@ -291,7 +297,7 @@ printer[0] = (sheets << 16) | (desiredQuantity << 8) | 2; // store the instructi
 | Operator | Description                          | Example   |
 | -------- | ------------------------------------ | --------- |
 | `>>`     | Shift Right by x amount (arithmetic) | `a >> x`  |
-| `>>>`    | Shift Right by x amount (logical)    | `a >>> x` | 
+| `>>>`    | Shift Right by x amount (logical)    | `a >>> x` |
 | `<<`     | Shift Left by x amount               | `a << x`  |
 | `&`      | Bitwise AND                          | `a & x`   |
 | `\|`     | Bitwise OR                           | `a \| b`  |
@@ -304,23 +310,23 @@ For example:
 - When using `>>`, the _sign_ of the number is preserved. If you are shifting a negative number, the result will still be negative, etc.
   - `0b11111110 >> 1` results in `0b11111111` (`0b11111110` is -2, shifting right 1 (arithmetic) results in -1)
 - When using `>>>`, all empty spaces to the left are set as `0`, regardless of the sign of a number.
-  - `0b11111110 >>> 1` results in `0b01111111` (`0b11111110` is -2, shifting right 1 (logical) results in  127)
+  - `0b11111110 >>> 1` results in `0b01111111` (`0b11111110` is -2, shifting right 1 (logical) results in 127)
 
 ### Compound Assignment Operators
 
 Compound assignments combine an operation with assignment. They can update
 mutable variables, device properties, and indexed values.
 
-| Operator | Equivalent expression | Example |
-| -------- | --------------------- | ------- |
-| `+=`     | `a = a + b`           | `a += b` |
-| `-=`     | `a = a - b`           | `a -= b` |
-| `*=`     | `a = a * b`           | `a *= b` |
-| `/=`     | `a = a / b`           | `a /= b` |
+| Operator | Equivalent expression | Example   |
+| -------- | --------------------- | --------- |
+| `+=`     | `a = a + b`           | `a += b`  |
+| `-=`     | `a = a - b`           | `a -= b`  |
+| `*=`     | `a = a * b`           | `a *= b`  |
+| `/=`     | `a = a / b`           | `a /= b`  |
 | `**=`    | `a = a ** b`          | `a **= b` |
-| `&=`     | `a = a & b`           | `a &= b` |
+| `&=`     | `a = a & b`           | `a &= b`  |
 | `\|=`    | `a = a \| b`          | `a \|= b` |
-| `^=`     | `a = a ^ b`           | `a ^= b` |
+| `^=`     | `a = a ^ b`           | `a ^= b`  |
 
 ```rust
 let count = 2;
@@ -362,23 +368,23 @@ let result = condition ? valueIfTrue : valueIfFalse;
 Operators are evaluated in the following order, from highest to lowest
 precedence:
 
-| Precedence | Operator(s)       | Description                             |
-| ---------- | ----------------- | --------------------------------------- |
-| 1          | `()` `.` `[]`     | Grouping, Property access, Stack Access |
-| 2          | `!` `-` `~`       | Logical NOT, Negation, Bitwise NOT      |
-| 3          | `**`              | Exponentiation                          |
-| 4          | `*` `/` `%`       | Multiplication, Division, Modulo        |
-| 5          | `+` `-`           | Addition, Subtraction                   |
-| 6          | `<<` `>>` `>>>`   | Bitwise Shifts                          |  
-| 7          | `&`               | Bitwise AND                             |
-| 8          | `^`               | Bitwise XOR                             |
-| 9          | `\|`              | Bitwise OR                              |
-| 10         | `<` `<=` `>` `>=` | Comparison                              |
-| 11         | `==` `!=`         | Equality                                |
-| 12         | `&&`              | Logical AND                             |
-| 13         | `\|\|`            | Logical OR                              |
-| 14         | `?:`              | Ternary conditional                     |
-| 15         | `=`, `+=`, `-=`, `*=`, `/=`, `**=`, `&=`, `\|=`, `^=` | Assignment and compound assignment |
+| Precedence | Operator(s)                                           | Description                             |
+| ---------- | ----------------------------------------------------- | --------------------------------------- |
+| 1          | `()` `.` `[]`                                         | Grouping, Property access, Stack Access |
+| 2          | `!` `-` `~`                                           | Logical NOT, Negation, Bitwise NOT      |
+| 3          | `**`                                                  | Exponentiation                          |
+| 4          | `*` `/` `%`                                           | Multiplication, Division, Modulo        |
+| 5          | `+` `-`                                               | Addition, Subtraction                   |
+| 6          | `<<` `>>` `>>>`                                       | Bitwise Shifts                          |
+| 7          | `&`                                                   | Bitwise AND                             |
+| 8          | `^`                                                   | Bitwise XOR                             |
+| 9          | `\|`                                                  | Bitwise OR                              |
+| 10         | `<` `<=` `>` `>=`                                     | Comparison                              |
+| 11         | `==` `!=`                                             | Equality                                |
+| 12         | `&&`                                                  | Logical AND                             |
+| 13         | `\|\|`                                                | Logical OR                              |
+| 14         | `?:`                                                  | Ternary conditional                     |
+| 15         | `=`, `+=`, `-=`, `*=`, `/=`, `**=`, `&=`, `\|=`, `^=` | Assignment and compound assignment      |
 
 Use parentheses to override precedence:
 
