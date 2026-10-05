@@ -17,6 +17,7 @@
   - [Operators](#operators)
     - [Arithmetic Operators](#arithmetic-operators)
     - [Bitwise Operators](#bitwise-operators)
+    - [Compound Assignment Operators](#compound-assignment-operators)
     - [Comparison Operators](#comparison-operators)
     - [Logical Operators](#logical-operators)
     - [Ternary Operator](#ternary-operator)
@@ -135,11 +136,16 @@ let (item1, _) = (1, 2);
 Arrays are now supported in Slang, and are stored on the `db` housing. As such,
 arrays are not supported on devices that don't allow stack access (such as
 AC's, Filtration Units, Combustion Centrifuge, etc.). As the IC10 housing has a
-stack size of 512, I have reserved 256 for Slang, and 256 for user arrays.
-Arrays should be considered "advanced" as you must do the bounds checking yourself.
-There is no `array.length` or any other helpers for arrays. The only thing the compiler
-knows is where on the stack the array starts, and how big the array is. As such, array
-sizes MUST _always_ be known at compile time. You can _not_ create a dynamic array.
+stack size of 512, v1 reserves 256 slots for Slang and up to 256 slots for user
+arrays. Arrays should be considered advanced: constant indices into local arrays
+are checked at compile time, but dynamic indices and array parameters have no
+runtime bounds checks, so guard those accesses in your code.
+
+There is no source-level `array.length` property or runtime bounds-checking
+helper. The compiler retains each local array's size for allocation and
+compile-time index checks. Array sizes must be known at compile time; repeat
+sizes may be expressions, but must fold to a non-negative whole number. Dynamic
+arrays are not supported.
 
 There are 3 ways to create an array in Slang.
 
@@ -184,18 +190,15 @@ registers:
 
 ```rust
 const MAX_PRESSURE = 10_000;
+const PRESSURE_LIMIT = MAX_PRESSURE * 2;
 const DOOR_HASH = hash("StructureCompositeDoor");
 ```
 
-Constants support the `hash()` function for compile-time hash computation.
-
-> [!IMPORTANT]
-> Because `const` is a compile-time only feature, you cannot use an expression as a constant.
-> ```rust
-> const item = 1 + 3 / 5; // this is invalid
-> const item2 = 15; // this is valid
-> ```
-> This is a feature which is planned for the future.
+Const initializers are evaluated at compile time and may use expressions the
+compiler can fold, including arithmetic and references to earlier constants.
+They cannot depend on runtime values such as mutable variables, device
+properties, or stack reads. The `hash()` function also computes its result at
+compile time.
 
 ## Device Declarations
 
@@ -233,10 +236,16 @@ valve.Setting = 100;
 ### Device Stack Access
 
 > [!IMPORTANT]
-> Stack access is currently only allowed on remote devices, not the `db` device. (You cannot currently manipulate the housing stack.
-> Attempts to do so will most likely result in breaking the Slang stack resulting in undefined behavior)
+> Direct stack indexing is supported on remote devices, but not on the `db`
+> housing. For example, `device self = "db"; self[0] = 1;` is not supported
+> because it can interfere with Slang's own stack storage.
 
-Stack access is done via square bracket notation. Ex:
+Slang arrays are a separate supported path to storage on `db`. They use a
+reserved region of the housing stack and must be accessed through the array
+variable, such as `values[index]`; do not use a `db` device alias to access
+that region directly.
+
+Remote device stack access uses square bracket notation:
 
 ```rust
 device remote = "d1";
@@ -284,8 +293,8 @@ printer[0] = (sheets << 16) | (desiredQuantity << 8) | 2; // store the instructi
 | `>>`     | Shift Right by x amount (arithmetic) | `a >> x`  |
 | `>>>`    | Shift Right by x amount (logical)    | `a >>> x` | 
 | `<<`     | Shift Left by x amount               | `a << x`  |
-| `&`      | Perform a logical `and` on a value   | `a & x`   |
-| `\|`     | Perform a logical `or` on a value    | `a \| b`  |
+| `&`      | Bitwise AND                          | `a & x`   |
+| `\|`     | Bitwise OR                           | `a \| b`  |
 | `^`      | Bitwise XOR between 2 values         | `a ^ b`   |
 | `~`      | Bitwise NOT to flip every bit        | `~a`      |
 
@@ -296,6 +305,30 @@ For example:
   - `0b11111110 >> 1` results in `0b11111111` (`0b11111110` is -2, shifting right 1 (arithmetic) results in -1)
 - When using `>>>`, all empty spaces to the left are set as `0`, regardless of the sign of a number.
   - `0b11111110 >>> 1` results in `0b01111111` (`0b11111110` is -2, shifting right 1 (logical) results in  127)
+
+### Compound Assignment Operators
+
+Compound assignments combine an operation with assignment. They can update
+mutable variables, device properties, and indexed values.
+
+| Operator | Equivalent expression | Example |
+| -------- | --------------------- | ------- |
+| `+=`     | `a = a + b`           | `a += b` |
+| `-=`     | `a = a - b`           | `a -= b` |
+| `*=`     | `a = a * b`           | `a *= b` |
+| `/=`     | `a = a / b`           | `a /= b` |
+| `**=`    | `a = a ** b`          | `a **= b` |
+| `&=`     | `a = a & b`           | `a &= b` |
+| `\|=`    | `a = a \| b`          | `a \|= b` |
+| `^=`     | `a = a ^ b`           | `a ^= b` |
+
+```rust
+let count = 2;
+count += 1;
+
+let flags = 0b0011;
+flags |= 0b0100;
+```
 
 ### Comparison Operators
 
@@ -345,7 +378,7 @@ precedence:
 | 12         | `&&`              | Logical AND                             |
 | 13         | `\|\|`            | Logical OR                              |
 | 14         | `?:`              | Ternary conditional                     |
-| 15         | `=`               | Assignment                              |
+| 15         | `=`, `+=`, `-=`, `*=`, `/=`, `**=`, `&=`, `\|=`, `^=` | Assignment and compound assignment |
 
 Use parentheses to override precedence:
 

@@ -3,7 +3,7 @@
   - [System Functions](#system-functions)
     - [`yield()`](#yield)
     - [`sleep(ticks)`](#sleepticks)
-    - [`hash(prefabName)`](#hashprefabname)
+    - [`hash(name)`](#hashname)
   - [Device I/O Functions](#device-io-functions)
     - [Reading from Devices](#reading-from-devices)
       - [Load from device](#load-from-device)
@@ -54,13 +54,15 @@ sleep(10);  // Sleep for 10 seconds
 
 ---
 
-### `hash(prefabName)`
+### `hash(name)`
 
-Computes the in-game hash for a prefab name. The hash is computed at compile
-time and no runtime code is generated.
+Computes the Stationeers hash for a string name, such as a prefab type name or
+a device instance/display name. The hash is computed at compile time and no
+runtime code is generated.
 
 ```rust
 const AC_HASH = hash("StructureAirConditioner");
+const AC_NAME_HASH = hash("Greenhouse Air Conditioner");
 ```
 
 **Note:** This is different from IC10's `hash` instruction, which computes the

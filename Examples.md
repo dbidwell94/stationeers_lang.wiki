@@ -120,7 +120,8 @@ device recycleValve = "d2";
 
 const MAX_INTERIOR_PRESSURE = 80;
 const MAX_INTERIOR_TEMP = 28c;
-const MIN_INTERIOR_PRESSURE = 75;
+const PRESSURE_MARGIN = 5;
+const MIN_INTERIOR_PRESSURE = MAX_INTERIOR_PRESSURE - PRESSURE_MARGIN;
 const MIN_INTERIOR_TEMP = 25c;
 const daylightSensor = 1076425094;
 const growLight = hash("StructureGrowLight");
@@ -245,4 +246,22 @@ fn waitForDeviceToTurnOff(device) {
         yield();
     }
 }
+```
+
+### Compound Assignment
+
+Use compound assignment to update a mutable value or bit flags:
+
+```rust
+let counter = 0;
+counter += 1;
+counter -= 1;
+counter *= 2;
+counter /= 2;
+counter **= 2;
+
+let flags = 0b0011;
+flags |= 0b0100;
+flags &= 0b0111;
+flags ^= 0b0001;
 ```

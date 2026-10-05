@@ -23,6 +23,7 @@ device sensor = "d0";
 
 // Constants
 const THRESHOLD = 100;
+const ALERT_THRESHOLD = THRESHOLD * 2;
 
 // Variables
 let counter = 0;
@@ -30,6 +31,7 @@ let counter = 0;
 // Main program loop
 loop {
     yield();
+  counter += 1;
     // Your logic here
 }
 ```
